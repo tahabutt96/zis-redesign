@@ -32,7 +32,9 @@ section{padding:80px 0}
 .top .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
 .top b{font-family:Fraunces,serif;font-size:19px;font-weight:500}
 .top nav{display:flex;gap:22px;flex-wrap:wrap}
-.top nav a{color:#D9DEEE;text-decoration:none;font-size:15px}.top nav a:hover{color:var(--gold)}
+.top nav a{color:#D9DEEE;text-decoration:none;font-size:15px;display:inline-flex;align-items:center;min-height:44px}
+.pane .lbl a{display:inline-flex;align-items:center;min-height:44px}
+@media (max-width:560px){.top nav{gap:4px 18px}section{padding:56px 0}.intro{padding-top:40px}}.top nav a:hover{color:var(--gold)}
 .intro{padding:72px 0 40px}
 .intro h1{font-size:clamp(38px,5vw,62px);line-height:1.05;max-width:900px;margin:16px 0 20px}
 .intro p{font-size:19px;line-height:1.6;color:var(--body);max-width:760px}
@@ -133,7 +135,7 @@ footer{padding:28px 0;font-size:14px;color:var(--muted);text-align:center}
 <div class="ctas"><a class="btn btn-gold" href="#compare">See the side-by-side</a><a class="btn btn-line" href="new-home.html" target="_blank" rel="noopener">Open the new design</a></div>
 
 <div class="score" aria-label="Key improvements">
-<div class="sc"><span class="k">Data used to open the page</span><div class="row"><span class="old">~12 MB</span><span class="arrow">→</span><span class="new" id="newWeight">~1 MB</span></div></div>
+<div class="sc"><span class="k">Data needed before the page appears</span><div class="row"><span class="old">~12 MB</span><span class="arrow">→</span><span class="new" id="newWeight">~1 MB</span></div></div>
 <div class="sc"><span class="k">"Apply" buttons that reach admissions</span><div class="row"><span class="old">0 of 5</span><span class="arrow">→</span><span class="new">All</span></div></div>
 <div class="sc"><span class="k">Broken links &amp; images on the page</span><div class="row"><span class="old">3</span><span class="arrow">→</span><span class="new">0</span></div></div>
 <div class="sc"><span class="k">Name shown in Google &amp; WhatsApp</span><div class="row"><span class="old">"Create Next App"</span><span class="arrow">→</span><span class="new" style="font-size:20px">School name</span></div></div>
@@ -168,14 +170,16 @@ footer{padding:28px 0;font-size:14px;color:var(--muted);text-align:center}
 
 <details class="cmp" open><summary><span class="num">01</span><h3>First impression (the hero)</h3><svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#13235B" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
 <div class="cols"><div class="b"><span class="h">CURRENT SITE</span><ul>
-<li>A 76 MB background video: on mobile data parents see a dark, empty screen first.</li>
+<li>The background film is 76 MB on desktop and 81 MB on phones (about 30 seconds each), with no cover image: on mobile data parents see a dark, empty screen while it downloads.</li>
 <li>The intro sentence is broken: "delivers a world-class Cambridge curriculum. For over 25 years…"</li>
 <li>Tech labels like "SYS:ACTIVE · ZIS / 25Y MILESTONE" don't speak to parents.</li>
 <li>Two scrolling tickers compete with the headline.</li></ul></div>
 <div class="a"><span class="h">NEW DESIGN</span>
 <figure><img loading="lazy" src="https://z-international-school.vercel.app/home/worldOfEducation.jpeg" alt="New hero image: a student walking to campus"></figure><ul>
 <li>One clear promise: Cambridge learning, rooted in Islamic values.</li>
-<li>A real school photo that loads instantly instead of a heavy video.</li>
+<li>We keep the school film, but a real photo shows instantly and the film fades in once the page is ready.</li>
+<li>On phones the film plays only when the parent taps "Watch our school film", so nobody spends 80 MB of data by accident. There's a pause button too.</li>
+<li>With the film compressed to a few MB (step 1 below), it can autoplay everywhere.</li>
 <li>Two actions only: <b>Start your application</b> and <b>Book a campus tour</b>, plus the admissions phone number.</li></ul></div></div></details>
 
 <details class="cmp"><summary><span class="num">02</span><h3>Getting parents to apply</h3><svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#13235B" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
@@ -244,7 +248,7 @@ footer{padding:28px 0;font-size:14px;color:var(--muted);text-align:center}
 <span class="eyebrow">Proposed next steps</span>
 <h2 style="margin-top:10px">Three steps, starting with quick wins</h2>
 <div class="plan">
-<div class="step"><span class="w">STEP 1 · THIS WEEK</span><h3>Fix what's broken</h3><ul><li>Repair the 404 links and missing image</li><li>Point every Apply button to admissions</li><li>Set the real page title and preview image</li><li>Compress the hero video and images</li></ul></div>
+<div class="step"><span class="w">STEP 1 · THIS WEEK</span><h3>Fix what's broken</h3><ul><li>Repair the 404 links and missing image</li><li>Point every Apply button to admissions</li><li>Set the real page title and preview image</li><li>Compress the school film from 76 MB to a few MB, with a cover image</li><li>Compress the photos</li></ul></div>
 <div class="step"><span class="w">STEP 2</span><h3>Launch the new home page</h3><ul><li>Build this design into the live site</li><li>Real parent quotes and current session year</li><li>Mobile Call / Apply bar</li></ul></div>
 <div class="step"><span class="w">STEP 3</span><h3>Carry it through the site</h3><ul><li>Programmes, Admissions and Campus pages in the same style</li><li>Online tour booking and enquiry tracking</li><li>Monthly speed and enquiry report</li></ul></div>
 </div>

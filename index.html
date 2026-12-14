@@ -35,7 +35,38 @@ section{padding:80px 0}
 .top nav a{color:#D9DEEE;text-decoration:none;font-size:15px;display:inline-flex;align-items:center;min-height:44px}
 .pane .lbl a{display:inline-flex;align-items:center;min-height:44px}
 @media (max-width:560px){.top nav{gap:4px 18px}section{padding:56px 0}.intro{padding-top:40px}}.top nav a:hover{color:var(--gold)}
-.intro{padding:72px 0 40px}
+.intro{padding:72px 24px 40px}
+.view-hint{display:none;font-size:14px;color:var(--muted);margin:-12px 0 16px}
+@media (max-width:820px){
+[data-view="both"]{display:none}
+.view-hint{display:block}
+.bar{gap:14px}
+.controls{width:100%}
+.controls .seg{flex:1 1 auto}
+.seg button{flex:1}
+}
+@media (max-width:560px){
+.top{padding:10px 0 6px;position:sticky;top:0;z-index:10;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.top .wrap{gap:4px}
+.top b{font-size:16px;line-height:1.3}
+.top nav{flex-wrap:nowrap;overflow-x:auto;gap:8px;width:calc(100% + 48px);margin:0 -24px;padding:4px 24px 6px;scrollbar-width:none}
+.top nav::-webkit-scrollbar{display:none}
+.top nav a{flex:none;min-height:38px;padding:0 14px;border-radius:999px;background:rgba(255,255,255,.1);font-size:14px;white-space:nowrap}
+.intro{padding-top:32px}
+section[id]{scroll-margin-top:96px}
+.intro h1{font-size:34px;line-height:1.1}
+.intro p{font-size:17px}
+.intro .ctas .btn{flex:1 1 100%}
+.score{margin-top:32px;gap:12px}
+.sc{padding:18px}
+.sc .new{font-size:26px}
+h2{font-size:30px}
+.cmp summary{padding:18px 18px;gap:12px}
+.cmp summary h3{font-size:20px}
+.cmp .cols > div{padding:18px}
+.step{padding:20px}
+.final .ctas .btn{flex:1 1 100%}
+}
 .intro h1{font-size:clamp(38px,5vw,62px);line-height:1.05;max-width:900px;margin:16px 0 20px}
 .intro p{font-size:19px;line-height:1.6;color:var(--body);max-width:760px}
 .intro .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
@@ -118,7 +149,13 @@ section{padding:80px 0}
 .final p{color:#D9DEEE;font-size:18px;line-height:1.6;max-width:640px;margin:16px auto 28px}
 .final .ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 .final .btn-line{border-color:rgba(255,255,255,.6);color:#fff}.final .btn-line:hover{background:#fff;color:var(--navy)}
-footer{padding:28px 0;font-size:14px;color:var(--muted);text-align:center}
+.contact{margin-top:36px;padding-top:28px;border-top:1px solid rgba(255,255,255,.16)}
+.contact .who{font-family:Fraunces,serif;font-size:22px;color:#fff;margin:0 auto 12px}
+.contact .links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.contact .links a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:rgba(255,255,255,.1);color:#fff;text-decoration:none;font-size:15px;font-weight:500}
+.contact .links a:hover{background:rgba(255,255,255,.2)}
+@media (max-width:560px){.contact .links a{flex:1 1 100%;justify-content:center}}
+footer{padding:28px 24px;font-size:14px;color:var(--muted);text-align:center}
 </style>
 </head>
 <body>
@@ -150,6 +187,7 @@ footer{padding:28px 0;font-size:14px;color:var(--muted);text-align:center}
 <div class="seg" role="group" aria-label="View"><button type="button" data-view="both" aria-pressed="true">Side by side</button><button type="button" data-view="old" aria-pressed="false">Current</button><button type="button" data-view="new" aria-pressed="false">New</button></div>
 </div>
 </div>
+<p class="view-hint">Tap <b>Current</b> and <b>New</b> to flip between the two sites. Both are live, so scroll inside the phone.</p>
 <div class="stage" id="stage">
 <div class="pane old">
 <div class="lbl"><span class="pill">CURRENT SITE</span><a href="https://z-international-school.vercel.app/" target="_blank" rel="noopener">Open in new tab ↗</a></div>
@@ -258,7 +296,14 @@ footer{padding:28px 0;font-size:14px;color:var(--muted);text-align:center}
 <h2>Let's make the website as strong as the school.</h2>
 <p>Happy to walk you through the new design and agree on step 1.</p>
 <div class="ctas"><a class="btn btn-gold" href="new-home.html" target="_blank" rel="noopener">Open the new design</a><a class="btn btn-line" href="#compare">Back to the comparison</a></div>
-<p style="font-size:15px;margin-top:28px">[Your name] · [Your phone / WhatsApp] · [Your email]</p>
+<div class="contact">
+<p class="who">Muhammad Taha Butt</p>
+<div class="links">
+<a href="https://wa.me/923212069641" target="_blank" rel="noopener">WhatsApp +92 321 2069641</a>
+<a href="tel:+923212069641">Call +92 321 2069641</a>
+<a href="mailto:tahabutt1996@gmail.com">tahabutt1996@gmail.com</a>
+</div>
+</div>
 </div></section>
 
 <footer>Redesign concept for discussion. School photos and details are from the current Z International School website.</footer>
@@ -272,7 +317,7 @@ function fit(){
     const f=vp.querySelector('iframe');
     const w=vp.clientWidth||vp.parentElement.clientWidth;
     const s=Math.min(1,w/W);
-    const viewH = device==='desktop'? Math.round(w*0.72) : Math.round(w*812/375);
+    const viewH = device==='desktop'? Math.round(w*0.72) : Math.round(Math.min(w*812/375, innerHeight*0.78));
     vp.style.height=viewH+'px';
     f.style.width=W+'px';
     f.style.height=Math.round(viewH/s)+'px';
@@ -293,6 +338,11 @@ document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',(
   requestAnimationFrame(fit);
 }));
 window.addEventListener('resize',fit);
+/* On phones there is no room for two frames: start on the phone view, one site at a time. */
+if(matchMedia('(max-width:820px)').matches){
+  document.querySelector('[data-device="mobile"]').click();
+  document.querySelector('[data-view="old"]').click();
+}
 fit();
 </script>
 </body>
